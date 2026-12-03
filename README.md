@@ -21,7 +21,6 @@ The goal of this project is to allow users on the same local network to securely
 - `file_transfer.py` - Send and receive files
 - `crypto_utils.py` - Shared cryptographic functions
 - `data/` - Local user and contact data
-- `tests/` - Testing files
 
 ## Technologies
 - Python 3
@@ -34,6 +33,6 @@ COMP2300 - Introduction to Computer Security
 University of Massachusetts Lowell
 
 ## Team
-- Team Member 1
-- Team Member 2
-- Team Member 3
+- Nico Busse
+- Lucas Bradley
+
