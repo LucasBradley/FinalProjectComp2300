@@ -13,7 +13,16 @@ private_key_file = DATA_DIR / "private_key.pem"
 csr_file = DATA_DIR / "csr.pem"
 
 def is_user_registered():
-    return user_file.exists()
+    if not user_file.exists():
+        return False
+    try:
+        with open(user_file, 'r') as f:
+            user_data = json.load(f)
+        return all(key in user_data for key in[
+            "full_name", "email", "password", "private_key", "certificate_request"
+        ])
+    except (json.JSONDecodeError, KeyError):
+        return False
 
 def generate_identity(email, password):
     private_key = rsa.generate_private_key(
