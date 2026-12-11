@@ -1,10 +1,34 @@
 import json
 import socket
+import threading
 from contacts import load_contacts
 
 PORT = 50000
 DISCOVERY = 5
 
+
+def start_listener(private_key, email, full_name):
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        sock.bind(("", PORT))
+    except OSError as e:
+        print(f"Other cannot discover you {e}")
+        return
+    def respond():
+        response = {"type": "response", "email": email, "full_name": full_name}
+        while True:
+            try:
+                data, address = sock.recvfrom(4096)
+                received = json.loads(data.decode("utf-8"))
+                other_email = received.get("email", "").strip().lower()
+                contacts = load_contacts(private_key) 
+                known = {c["email"].strip().lower() for c in contacts}
+                if received.get("type") == "discover" and other_email in known:
+                    sock.sendto(json.dumps(response).encode("utf-8"), address)
+            except Exception:
+                continue
+
+    threading.Thread(target=respond, daemon=True).start()
 
 def list_contacts(private_key, email, full_name):
     print("\n--- Your Online Contacts ---")
@@ -27,7 +51,6 @@ def list_contacts(private_key, email, full_name):
     sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
 
     try:
-        sock.bind(("", PORT))
         sock.settimeout(DISCOVERY)
 
         message = {

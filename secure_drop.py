@@ -1,7 +1,7 @@
 from registration import register_user, is_user_registered
 from login import login_user
 from contacts import add
-from listing import list_contacts
+from listing import list_contacts, start_listener
 
 
 def main():
@@ -27,6 +27,7 @@ def main():
             print("Login failed. Exiting the program.")
             return
         print("Login successful")
+        start_listener(session["private_key"], session["email"], session["full_name"])
         while True:
             print("\n--- SecureDrop Main Menu ---")
             print("1. Add New Contact")
