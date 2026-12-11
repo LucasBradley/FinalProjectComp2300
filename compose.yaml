@@ -1,0 +1,7 @@
+services:
+  alice:
+    build: .
+    command: sleep infinity
+  bob:
+    build: .
+    command: sleep infinity
